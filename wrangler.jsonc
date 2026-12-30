@@ -1,0 +1,6 @@
+// wrangler.jsonc  (folder: ayaan-site)
+{
+  "name": "ayaanco",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site" }
+}
