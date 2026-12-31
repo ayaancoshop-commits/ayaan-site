@@ -116,7 +116,7 @@ h1{background:linear-gradient(110deg,#ece7dc 35%,#e8cf8e 50%,#ece7dc 65%);backgr
 .grid .ic{margin:0;flex:none;width:24px;height:24px;filter:drop-shadow(0 0 6px #bfa26780)}
 
 /* order flow in one framed strip */
-section:nth-of-type(3){padding-top:44px;padding-bottom:44px}
+section:has(.steps){padding-top:44px;padding-bottom:44px}
 .steps{max-width:620px;margin:auto;padding:22px 14px;border:1px solid var(--line);border-radius:8px;justify-content:space-evenly;gap:10px}
 .steps h3{font-size:1.25rem}
 .steps .ic{width:34px;height:34px;margin-bottom:10px;filter:drop-shadow(0 0 8px #bfa26780)}
@@ -127,7 +127,7 @@ figcaption{margin-top:12px;font-size:.68rem}
 .proj img{box-shadow:0 0 28px #bfa26740}
 
 /* restaurants banner */
-section:nth-of-type(8){background:radial-gradient(70% 90% at 50% 50%,#bfa26730,transparent 75%),var(--alt)}
+section.food{background:radial-gradient(70% 90% at 50% 50%,#bfa26730,transparent 75%),var(--alt)}
 
 .lead{font-size:1.5rem}
 section>p.lead{margin-top:28px}
@@ -145,13 +145,13 @@ footer{padding-top:24px}
   .hero .duo .phone{width:196px}
   .grid{gap:14px}
   /* Minnie Me: customer and admin side by side */
-  section:nth-of-type(5){display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
-  section:nth-of-type(5)>*{grid-column:1/-1}
-  section:nth-of-type(5)>.visit{justify-self:center}
-  section:nth-of-type(5)>h4:nth-of-type(1),section:nth-of-type(5)>div:nth-of-type(1){grid-column:1}
-  section:nth-of-type(5)>h4:nth-of-type(2),section:nth-of-type(5)>div:nth-of-type(2){grid-column:2}
-  section:nth-of-type(5)>h4{grid-row:4}
-  section:nth-of-type(5)>div{grid-row:5}
+  section.work{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+  section.work>*{grid-column:1/-1}
+  section.work>.visit{justify-self:center}
+  section.work>h4:nth-of-type(1),section.work>div:nth-of-type(1){grid-column:1}
+  section.work>h4:nth-of-type(2),section.work>div:nth-of-type(2){grid-column:2}
+  section.work>h4{grid-row:5}
+  section.work>div{grid-row:6}
   .about{display:grid;grid-template-columns:240px 1fr;column-gap:56px;text-align:start;align-content:center}
   .about>*{grid-column:2;margin-inline:0}
   .about>.avatar{grid-column:1;grid-row:1/6;width:230px;align-self:center}
@@ -192,3 +192,10 @@ section:nth-of-type(even)::after{width:56px;height:56px;top:64px;bottom:auto;rig
   section:nth-of-type(even)::before{width:56px;height:90px;left:-28px;top:auto}
   section:nth-of-type(even)::after{width:36px;height:36px;right:-14px;top:36px}
 }
+
+.steps{align-items:flex-start}
+.steps>div{flex:1}
+.steps .arrow{align-self:center}
+.steps p{margin-top:8px;font-size:.9rem;line-height:1.5;color:#c3bdb0}
+[lang=ur] .steps p{line-height:2}
+section .grid+h4{margin:36px 0 14px}
