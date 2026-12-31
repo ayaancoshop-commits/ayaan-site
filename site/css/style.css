@@ -174,3 +174,21 @@ footer{padding-top:24px}
 .viewer[open]{display:flex;direction:ltr}
 .viewer img{display:block;margin:auto;max-width:100%;max-height:100%;border-radius:12px;cursor:zoom-in}
 .viewer.zoom img{flex:none;width:min(220vw,1080px);max-width:none;max-height:none;cursor:zoom-out}
+
+/* ===== gold shapes: arches, diamonds and rings ===== */
+section{overflow:hidden}
+section::before,section::after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid #bfa26755}
+/* diamond (default, left side) */
+section::before{width:90px;height:90px;top:40px;left:-45px;rotate:45deg;box-shadow:0 0 0 14px #bfa2670d,0 0 30px #bfa26726}
+/* ring (default, right side) */
+section::after{width:150px;height:150px;bottom:-40px;right:-60px;border-radius:50%;box-shadow:inset 0 0 0 16px #bfa2670d,0 0 30px #bfa26726}
+/* every other section: arch and small diamond, swapped sides */
+section:nth-of-type(even)::before{width:100px;height:150px;top:auto;bottom:-1px;left:-30px;rotate:none;border-radius:999px 999px 0 0;background:linear-gradient(#bfa26722,transparent)}
+section:nth-of-type(even)::after{width:56px;height:56px;top:64px;bottom:auto;right:-14px;border-radius:0;rotate:45deg;background:#bfa26714}
+.hero::before{top:28px}
+@media(max-width:699px){
+  section::before{width:56px;height:56px;left:-28px;top:28px}
+  section::after{width:100px;height:100px;right:-55px}
+  section:nth-of-type(even)::before{width:56px;height:90px;left:-28px;top:auto}
+  section:nth-of-type(even)::after{width:36px;height:36px;right:-14px;top:36px}
+}

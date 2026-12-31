@@ -68,4 +68,4 @@ viewer.addEventListener("click", (e) => {
   viewer.classList.toggle("zoom");
   viewer.scrollLeft = (viewer.scrollWidth - viewer.clientWidth) / 2;
 });
-viewer.addEventListener("close", () => (document.documentElement.style.overflow = ""));s
+viewer.addEventListener("close", () => (document.documentElement.style.overflow = ""));
