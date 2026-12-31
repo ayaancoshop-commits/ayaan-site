@@ -47,3 +47,25 @@ const hero = document.querySelector(".hero");
 if (float && hero && "IntersectionObserver" in window) {
   new IntersectionObserver(([e]) => (float.hidden = e.isIntersecting), { threshold: 0.15 }).observe(hero);
 }
+
+// tap a picture to enlarge it; tap it again to zoom; tap outside to close
+const viewer = document.createElement("dialog");
+viewer.className = "viewer";
+viewer.innerHTML = '<img alt="">';
+document.body.append(viewer);
+const big = viewer.firstElementChild;
+
+$$(".phone img").forEach((img) => img.addEventListener("click", () => {
+  big.src = img.src;
+  big.alt = img.alt;
+  viewer.classList.remove("zoom");
+  viewer.showModal();
+  document.documentElement.style.overflow = "hidden";
+}));
+
+viewer.addEventListener("click", (e) => {
+  if (e.target !== big) return viewer.close();
+  viewer.classList.toggle("zoom");
+  viewer.scrollLeft = (viewer.scrollWidth - viewer.clientWidth) / 2;
+});
+viewer.addEventListener("close", () => (document.documentElement.style.overflow = ""));s
